@@ -229,7 +229,10 @@ static inline KRWDuoRemoteCallTarget KRWDuoRemoteCallCurrentTarget(void)
     static KRWDuoRemoteCallTarget target;
     dispatch_once(&once, ^{
         if (KRWDuoSystemValueEquals("hw.machine", "iPhone19,4") &&
-            KRWDuoSystemValueEquals("kern.osversion", "24A94425")) {
+            (KRWDuoSystemValueEquals("kern.osversion", "24A94425") ||
+             KRWDuoSystemValueEquals("kern.osversion", "24A94232"))) {
+            // The factory-preinstalled 24A94232 build shares the same
+            // xnu-13432.2.10~176 kernel and arm64e.x1 layout as 24A94425.
             target = KRWDuoRemoteCallTarget24A94425;
         } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone19,2") &&
                    KRWDuoSystemValueEquals("kern.osversion", "24A446")) {

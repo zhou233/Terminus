@@ -1063,11 +1063,21 @@ static void KSLideLogToContext(void *opaque, const char *message) {
     }
     NSString *os = [machine.lowercaseString hasPrefix:@"ipad"] ?
         @"iPadOS" : @"iOS";
+    NSString *imageBuild = build;
+    if ([machine isEqualToString:@"iPhone19,4"] &&
+        [build isEqualToString:@"24A94232"]) {
+        // 24A94232 is the factory-preinstalled 27.1 build. It has no public
+        // firmware asset, and its XNU kernel matches the 24A94425 day-one
+        // update (same kern.version and arm64e.x1 layout), so the 24A94425
+        // kernelcache supplies the KASLR candidate set.
+        imageBuild = @"24A94425";
+    }
     [self emit:[NSString stringWithFormat:
         @"KASLR KERNELCACHE downloading exact %@/%@ image (board=%@)",
-        machine, build, board]];
+        machine, imageBuild, board]];
     [[NSFileManager defaultManager] removeItemAtURL:url error:nil];
-    BOOL downloaded = grab_kernelcache_for(os, build, machine, board, url.path);
+    BOOL downloaded = grab_kernelcache_for(os, imageBuild, machine, board,
+                                           url.path);
     NSNumber *size = nil;
     [url getResourceValue:&size forKey:NSURLFileSizeKey error:nil];
     if (!downloaded || size.unsignedLongLongValue < (1ULL << 20)) {

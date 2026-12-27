@@ -28,7 +28,10 @@ RCDemoTarget RCDemoCurrentTarget(NSString **machineOut, NSString **buildOut)
         return RCDemoTargetLegacy24B156;
     }
     if ([machine isEqualToString:@"iPhone19,4"] &&
-        [build isEqualToString:@"24A94425"]) {
+        ([build isEqualToString:@"24A94425"] ||
+         [build isEqualToString:@"24A94232"])) {
+        // 24A94232 is the factory-preinstalled 27.1 build; its XNU kernel
+        // matches the 24A94425 day-one update (same xnu-13432.2.10~176).
         return RCDemoTargetDuo24A94425;
     }
     if ([machine isEqualToString:@"iPhone19,2"] &&

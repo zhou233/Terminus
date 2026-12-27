@@ -23,6 +23,9 @@ Terminus has been tested on these device/build pairs:
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.2.1 | `24B156` |
 | iPhone 18 Pro (`iPhone19,2`) | 27.0.1 | `24A446` |
 | iPhone Duo (`iPhone19,4`) | 27.1 | `24A94425` |
+| iPhone Duo (`iPhone19,4`) | 27.1 | `24A94232` |
+
+`24A94232` is the factory-preinstalled 27.1 build. It has no public firmware asset, so Terminus downloads the `24A94425` kernelcache for KASLR; both builds share the same XNU kernel (`xnu-13432.2.10~176`) and `arm64e.x1` layout.
 
 Bringing up a target means deriving its kernel addresses, scratch and copyout
 layout, ANE subtype and plane geometry, then adapting native HWX carriers and
